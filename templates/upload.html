@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Upload photos | Visitor Memories{% endblock %}
+{% block content %}
+<section class="form-shell">
+  <div class="eyebrow">Your moment belongs here</div>
+  <h1>Share your photos</h1>
+  <p class="muted">Use the same email address each time so we can recognise you and include your previous photos.</p>
+  <form method="post" enctype="multipart/form-data" class="panel">
+    <label>Your name<input name="name" maxlength="80" required placeholder="e.g. Alex"></label>
+    <label>Email address<input name="email" type="email" maxlength="254" required placeholder="you@example.com"></label>
+    <label class="file-label">Choose photos
+      <input type="file" name="photos" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple required>
+      <small>JPG or PNG · maximum 8 MB each · up to 10 photos per upload</small>
+    </label>
+    <label class="consent"><input type="checkbox" name="consent" value="yes" required>
+      I confirm that I have permission to share these photos and understand they will be shown publicly on the slideshow.
+    </label>
+    <button class="button primary full" type="submit">Upload and add to slideshow</button>
+  </form>
+  <p class="small-note">Only share photos you have the right and permission to display. Ask the event organiser to remove a photo if needed.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Live slideshow{% endblock %}
+{% block content %}
+<section class="screen">
+  <div class="screen-top"><span class="eyebrow">VISITOR MEMORIES / LIVE DISPLAY</span><span id="slide-count">Loading…</span></div>
+  <div id="slideshow" class="slide-stage">
+    <div class="empty-state"><h2>Waiting for memories</h2><p>Uploaded photos will appear here automatically.</p></div>
+  </div>
+  <div class="screen-bottom"><span id="visitor-name">Welcome</span><span>Refreshing automatically · {{ slide_seconds }} seconds per photo</span></div>
+</section>
+<script>window.SLIDE_SECONDS = {{ slide_seconds }};</script>
+<script src="{{ url_for('static', filename='js/slideshow.js') }}"></script>
+{% endblock %}

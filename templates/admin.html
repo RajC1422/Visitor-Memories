@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="admin-heading"><div><div class="eyebrow">CONTROL ROOM</div><h1>Admin dashboard</h1></div><a href="{{ url_for('admin_logout') }}" class="button secondary">Log out</a></div>
+<div class="stats"><div class="stat"><strong>{{ visitors|length }}</strong><span>Visitors</span></div><div class="stat"><strong>{{ photos|length }}</strong><span>Photos</span></div></div>
+<section class="panel table-panel"><h2>Visitors</h2>
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Photos</th></tr></thead><tbody>
+  {% for visitor in visitors %}<tr><td>{{ visitor.name }}</td><td>{{ visitor.email }}</td><td>{{ visitor.photo_count }}</td></tr>
+  {% else %}<tr><td colspan="3">No visitors yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<section class="panel table-panel"><h2>Uploaded photos</h2>
+  <div class="photo-admin-grid">
+  {% for photo in photos %}
+    <article class="photo-admin-card">
+      <img src="{{ url_for('uploaded_file', filename=photo.filename) }}" alt="Uploaded by {{ photo.name }}">
+      <div><b>{{ photo.name }}</b><small>{{ photo.original_name }}</small>
+      <form method="post" action="{{ url_for('delete_photo', photo_id=photo.id) }}" onsubmit="return confirm('Delete this photo?')">
+        <button class="button danger small-button" type="submit">Delete photo</button>
+      </form></div>
+    </article>
+  {% else %}<p>No photos uploaded yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

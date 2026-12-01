@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Visitor Memories | Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">A shared digital photo wall</div>
+  <h1>Every visit has a story.<br><span>Keep the memories moving.</span></h1>
+  <p>Share your photos and see them appear on the community slideshow. Returning visitors can see their earlier photos too.</p>
+  <div class="actions">
+    <a class="button primary" href="{{ url_for('upload') }}">Share your photos</a>
+    <a class="button secondary" href="{{ url_for('slideshow') }}">Open slideshow</a>
+  </div>
+  <div class="feature-grid">
+    <article><b>01 / Upload</b><h3>Simple sharing</h3><p>Add your name and photos in a few steps.</p></article>
+    <article><b>02 / Remember</b><h3>Welcome back</h3><p>Your email identifies your returning visitor profile.</p></article>
+    <article><b>03 / Display</b><h3>Live photo wall</h3><p>The display refreshes automatically for new uploads.</p></article>
+  </div>
+</section>
+{% endblock %}

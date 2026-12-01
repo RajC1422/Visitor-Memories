@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Upload complete{% endblock %}
+{% block content %}
+<section class="success panel">
+  <div class="success-icon">✓</div>
+  <div class="eyebrow">Upload complete</div>
+  <h1>Your photos are in the slideshow.</h1>
+  <p class="muted">Thanks for sharing your memories. The display refreshes automatically.</p>
+  <div class="actions centered">
+    <a class="button primary" href="{{ url_for('slideshow') }}">View slideshow</a>
+    <a class="button secondary" href="{{ url_for('upload') }}">Upload more</a>
+  </div>
+</section>
+{% endblock %}
